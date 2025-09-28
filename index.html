@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Práctica de Tablas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0d0d1a;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      color: black;
+      margin: 15px auto;
+      padding: 15px;
+      border-radius: 15px;
+      width: 250px;
+    }
+
+    .list {
+      background: #888;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 10px;
+      min-height: 40px;
+    }
+
+    input, select {
+      margin: 5px;
+      padding: 5px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    button {
+      background: #0066cc;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #004d99;
+    }
+
+    .question {
+      margin: 15px auto;
+      background: #222;
+      padding: 15px;
+      border-radius: 10px;
+      width: 220px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Práctica de Tablas</h2>
+
+  <div class="card">
+    <label>Desde la tabla:</label><br>
+    <input type="number" id="minTabla" value="1" min="1" max="20"><br>
+    <label>Hasta la tabla:</label><br>
+    <input type="number" id="maxTabla" value="10" min="1" max="20">
+  </div>
+
+  <div class="card">
+    <label>Tablas excluidas (separadas por coma):</label>
+    <div class="list">
+      <input type="text" id="excluir" placeholder="ej: 1,2">
+    </div>
+  </div>
+
+  <div class="card">
+    <label>Cantidad de preguntas:</label>
+    <div class="list">
+      <input type="number" id="cantidad" value="10" min="1" max="50">
+    </div>
+  </div>
+
+  <button onclick="comenzar()">Comenzar</button>
+
+  <div id="preguntas"></div>
+
+  <script>
+    function comenzar() {
+      const min = parseInt(document.getElementById('minTabla').value);
+      const max = parseInt(document.getElementById('maxTabla').value);
+      const excluidas = document.getElementById('excluir').value
+        .split(',')
+        .map(x => parseInt(x.trim()))
+        .filter(x => !isNaN(x));
+      const cantidad = parseInt(document.getElementById('cantidad').value);
+
+      const preguntasDiv = document.getElementById('preguntas');
+      preguntasDiv.innerHTML = "";
+
+      let preguntas = [];
+
+      while (preguntas.length < cantidad) {
+        const a = Math.floor(Math.random() * (max - min + 1)) + min;
+        const b = Math.floor(Math.random() * 10) + 1;
+
+        if (excluidas.includes(a) || excluidas.includes(b)) continue;
+
+        preguntas.push({a, b});
+      }
+
+      preguntas.forEach((p, i) => {
+        const div = document.createElement('div');
+        div.className = "question";
+        div.innerHTML = `${i+1}. ${p.a} × ${p.b} = <input type="number" id="resp${i}">`;
+        preguntasDiv.appendChild(div);
+      });
+    }
+  </script>
+
+</body>
+</html>
